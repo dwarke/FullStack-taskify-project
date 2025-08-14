@@ -1,0 +1,21 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const router = (0, express_1.Router)();
+const auth_middleware_1 = require("../../authentication/auth.middleware");
+const project_middleware_1 = require("./project.middleware");
+const project_controller_1 = require("./project.controller");
+const project_validation_1 = require("./project.validation");
+router.post('/addProject', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, (0, auth_middleware_1.validateRequest)(project_validation_1.projectValidation), project_middleware_1.upload.array('file', 5), project_controller_1.addProject);
+router.delete('/deleteProject/:id', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.deleteProject);
+router.put('/updateProject/:id', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_middleware_1.upload.array('file', 5), project_controller_1.updateProject);
+router.get('/allProject', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.allProject);
+router.get('/getProject/:id', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.getProject);
+router.get('/projectHistory/:id', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.projectHistory);
+router.post('/addTeamMember/:id', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.addTeamMember);
+router.put('/deleteTeamMember/:id', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.deleteTeamMember);
+router.get('/allUsers', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.allUsers);
+router.get('/allTeams', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.allTeams);
+router.get('/getProjectTeam/:id', auth_middleware_1.checkAuthorization, auth_middleware_1.projectManagerRole, project_controller_1.getProjectTeam);
+exports.default = router;
+//# sourceMappingURL=project.router.js.map
