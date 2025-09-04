@@ -6,7 +6,7 @@ import { MdFormatIndentIncrease } from "react-icons/md";
 import React from "react"
 import { Link } from "react-router-dom"
 
-const Nav: React.FC = () => {
+const NavAdmin: React.FC = () => {
 
 
   return (
@@ -110,30 +110,11 @@ const Nav: React.FC = () => {
             </Link>
           </li>
 
-          <li className="menu-header small text-uppercase">
-            <span className="menu-header-text">Pages</span>
-          </li>
-          <li className="menu-item">
-            <Link to="/login" className="menu-link">
-              <div data-i18n="Basic">Login</div>
-            </Link>
-          </li>
-          <li className="menu-item">
-            <Link to="/register" className="menu-link">
-              <div data-i18n="Basic">Register</div>
-            </Link>
-          </li>
-          <li className="menu-item">
-            <Link to="/forgot_password" className="menu-link">
-              <div data-i18n="Basic">Forgot Password</div>
-            </Link>
-          </li>
-
           {/* <!-- Components --> */}
           <li className="menu-header small text-uppercase"><span className="menu-header-text">Account</span></li>
           {/* <!-- Cards --> */}
           <li className="menu-item">
-            <Link to="/profile" className="menu-link">
+            <Link to="profile" className="menu-link">
             <i className="menu-icon"><ImProfile /></i>
               <div data-i18n="Basic">Profile</div>
             </Link>
@@ -145,4 +126,4 @@ const Nav: React.FC = () => {
   )
 }
 
-export default Nav
+export default NavAdmin

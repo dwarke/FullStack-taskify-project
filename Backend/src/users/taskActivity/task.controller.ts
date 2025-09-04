@@ -11,8 +11,8 @@ import { io } from "../..";
 export const allTasks = async (req: Request, res: Response): Promise<void> => {
     try {
         const userId = req.user?._id;
-        const project = await projectModel.findOne({ createdBy: userId })
-        const tasks = await taskModel.find({ projectId: project?._id });
+        // const project = await projectModel.findOne({ createdBy: userId })
+        const tasks = await taskModel.find({ assignee: userId });
         createResponse(res, 200, true, "all Tasks", tasks);
 
     } catch (error) {
@@ -27,16 +27,21 @@ export const updateTaskStatus = async (req: Request, res: Response): Promise<voi
         const userId = req.user?._id;
         console.log("userId-----", userId)
         const { status } = req.body;
-        const teamMember = await taskModel.findOne({ _id:id, assignee: userId });
+        const teamMember = await taskModel.findOne({ _id: id, assignee: userId });
         console.log("teamMember----", teamMember);
-        
+
         if (!teamMember) {
             createResponse(res, 404, false, "this not your task");
             return;
         };
-        const  projectId = teamMember.projectId;
-         
-        const updateProject = await taskModel.findOneAndUpdate({ _id: id, assignee: userId }, { status }, { new: true });
+
+        const imagePaths =
+            req.files && Array.isArray(req.files) && req.files.length > 0
+                ? req.files.map((file: Express.Multer.File) => file.filename)
+                : teamMember.file;
+        const projectId = teamMember.projectId;
+
+        const updateProject = await taskModel.findOneAndUpdate({ _id: id, assignee: userId }, { status, file: imagePaths }, { new: true });
         io.to(projectId.toString()).emit('taskStatusUpdated', updateProject);
         createResponse(res, 200, true, `task is ${status}`, updateProject);
 
@@ -90,7 +95,7 @@ export const likeComment = async (req: Request, res: Response): Promise<void> =>
         if (!userIdRaw) {
             createResponse(res, 401, false, "Unauthorized: userId is missing");
             return;
-        }; 
+        };
 
         const userId = new mongoose.Types.ObjectId(userIdRaw);
         const { emoji } = req.body;
@@ -182,6 +187,99 @@ export const showAllComment = async (req: Request, res: Response): Promise<void>
         return;
     };
 };
+
+
+export const getProject = async (req: Request, res: Response): Promise<void> => {
+    try {
+        // task mathi project ne find karava...
+        const id = req.params.id;
+        const task = await taskModel.findOne({ _id: id });
+        if (!task) {
+            createResponse(res, 404, false, "task not found");
+            return;
+        }
+        const project = await projectModel.findOne({ _id: task.projectId })
+        createResponse(res, 200, true, "project details", project);
+
+    } catch (error) {
+        createResponse(res, 500, false, "Failed to fetch User", null, (error as Error).message);
+        return;
+    }
+}
+
+export const allProjects = async (req: Request, res: Response): Promise<void> => {
+    try {
+        const userId = req.user._id
+        const task = await taskModel.find({ assignee: userId })
+
+        const project = await projectModel.find({ _id: task.map((p) => p.projectId) })
+        console.log("project--------", project);
+        createResponse(res, 200, true, "project details", project);
+
+    } catch (error) {
+        createResponse(res, 500, false, "Failed to fetch User", null, (error as Error).message);
+        return;
+    }
+}
+
+export const allProjectUsers = async (req: Request, res: Response): Promise<void> => {
+    try {
+        const userId = req.user._id
+        const projectTeam = await teamMemberModel.aggregate([
+            {
+                $match: {
+                    userId: new mongoose.Types.ObjectId(userId),
+                },
+            },
+            {
+                $unwind: "$userId"
+            },
+            {
+                $lookup: {
+                    from: "usersregisters",
+                    localField: "userId",
+                    foreignField: "_id",
+                    as: "userDetails",
+                },
+            },
+            {
+                $unwind: "$userDetails"
+            },
+            {
+                $group: {
+                    _id: "$projectId",
+                    members: { $push: "$userDetails" },
+                }
+            },
+            {
+                $lookup: {
+                    from: "projects",
+                    localField: "_id",
+                    foreignField: "_id",
+                    as: "project"
+                }
+            },
+            {
+                $unwind: "$project"
+            },
+            {
+                $project: {
+                    _id: 0,
+                    projectId: "$_id",
+                    projectTitle: "$project.title",
+                    members: 1
+                }
+            }
+        ])
+console.log("projectTeam-----", projectTeam);
+
+        createResponse(res, 200, true, "project details", projectTeam);
+
+    } catch (error) {
+        createResponse(res, 500, false, "Failed to fetch User", null, (error as Error).message);
+        return;
+    }
+}
 
 
 

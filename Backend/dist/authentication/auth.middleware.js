@@ -20,6 +20,7 @@ const createToken = (user) => {
     const payload = {
         _id: user._id,
         email: user.email,
+        role: user.role
     };
     console.log(payload);
     return jsonwebtoken_1.default.sign(payload, secretKey);
@@ -53,7 +54,7 @@ const checkAuthorization = (req, res, next) => __awaiter(void 0, void 0, void 0,
             return;
         }
         const decoded = jsonwebtoken_1.default.verify(token, secretKey);
-        const user = { _id: String(decoded._id), email: decoded.email };
+        const user = { _id: String(decoded._id), email: decoded.email, role: decoded.role };
         req.user = user;
         next();
     }

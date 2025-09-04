@@ -24,7 +24,7 @@ const registerSchema = new mongoose_1.Schema({
     },
     profile: {
         type: String,
-        default: 'http://localhost:7000/images/user-image.webp'
+        default: 'user-image.png'
     },
     gender: {
         type: String,

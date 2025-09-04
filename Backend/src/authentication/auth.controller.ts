@@ -42,7 +42,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
             return;
         }
         const userObj = data.toObject();
-        const token = createToken({ _id: String(userObj._id), email: userObj.email });
+        const token = createToken({ _id: String(userObj._id), email: userObj.email, role: userObj.role });
         createResponse(res, 200, true, "You are Login", { data, token });
         return;
 
@@ -133,7 +133,7 @@ export const profile = async (req: Request, res: Response): Promise<void> => {
         const { name, email, password, phone, gender, city, state, DOB, role } = req.body;
 
         const existingUser = await registerModel.findById(userId);
-
+  
         if (!existingUser) {
             createResponse(res, 404, false, "User not found");
             return

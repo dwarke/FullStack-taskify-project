@@ -1,7 +1,8 @@
+// import { useState } from "react"
+
 const Home = () => {
 
-  
-
+  // const [allData, setAllData] = useState("")
 
   return (
     <>
@@ -18,7 +19,6 @@ const Home = () => {
                   <div className="card-body">
                     <div className="card-title d-flex align-items-start justify-content-between">
                       <div className="avatar flex-shrink-0">
-
                         <img
                           src="/src/assets/img/icons/unicons/chart-success.png"
                           alt="chart success"

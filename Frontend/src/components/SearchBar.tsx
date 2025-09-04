@@ -16,29 +16,44 @@ const SearchBar = () => {
     city: '',
     state: '',
   });
+  
   const token = localStorage.getItem("token");
   const parsedToken = token ? JSON.parse(token) : "";
   const navigate = useNavigate()
 
   useEffect(() => {
     const userData = async () => {
-      const res = await fetch(`${baseUrl}userProfile`, {
-        headers: {
-          authorization: parsedToken
-        },
-      })
-      const data = await res.json()
-      setUser(data.data);
+       try {
+        const res = await fetch(`${baseUrl}userProfile`, {
+          headers: {
+            Authorization: parsedToken,
+          },
+        });
+        
+        if (res.status === 401) {
+          // Token expired or invalid → logout
+          handleLogout();
+          return;
+        }
+        const data = await res.json();
+        setUser(data.data);
+      } catch (error) {
+        console.error("Error fetching profile:", error);
+        handleLogout(); // fallback if API fails
+      }
     }
-    userData()
-  }, [parsedToken])
+    if (!parsedToken) {
+    navigate("/", { replace: true });
+  }
+    userData();
+  }, [])
 
   const handleLogout = () => {
 
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     sessionStorage.clear();
-    navigate("/login");
+    navigate("/");
   };
 
   return (

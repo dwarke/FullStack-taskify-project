@@ -88,7 +88,7 @@ const ForgotPassword = () => {
                   <button className="btn btn-primary d-grid w-100">Send Reset Link</button>
                 </Form>
                 <div className="text-center">
-                  <Link to="/login" className="d-flex align-items-center justify-content-center">
+                  <Link to="/" className="d-flex align-items-center justify-content-center">
                     <i className="bx bx-chevron-left scaleX-n1-rtl bx-sm"></i>
                     Back to login
                   </Link>

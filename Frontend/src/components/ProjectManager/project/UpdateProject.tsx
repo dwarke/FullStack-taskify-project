@@ -87,7 +87,7 @@ const UpdateProject = () => {
         console.error("Error submitting task:", data.message);
         setProjectGlobalError(data.message);
       }
-      navigate('/all_project')
+      navigate('/manager/all_project')
 
     } catch (error) {
       console.error("Error submitting task:", error);

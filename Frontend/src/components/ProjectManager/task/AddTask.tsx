@@ -37,7 +37,7 @@ const AddTask = () => {
     };
 
     const fetchUsers = async () => {
-      const res = await fetch(`${baseUrl}manager/project/   `, {
+      const res = await fetch(`${baseUrl}manager/project/getProjectTeam/${id}`, {
         headers: {
           authorization: parsedToken
         }
@@ -122,7 +122,7 @@ const AddTask = () => {
         return
       }
       console.log("success: ", data);
-      navigate("/all_task");
+      navigate("/manager/all_task");
 
     } catch (error) {
       console.error("Error submitting task:", error);

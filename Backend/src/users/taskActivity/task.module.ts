@@ -7,14 +7,23 @@ const taskCommentSchema = new Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'project'
     },
+    projectName: {
+            type: String,
+        },
     taskId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'task'
     },
+    taskName: {
+            type: String,
+        },
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'usersRegister'
     },
+    userName: {
+            type: String,
+        },
     comment: {
         type: String,
     },
@@ -28,6 +37,9 @@ const taskCommentSchema = new Schema({
             ref: 'usersRegister',
             required: true
         },
+        userName: {
+            type: String,
+        },
         emoji: {
             type: String,
             enum: ['smile', 'heart', 'strong'],
@@ -38,6 +50,9 @@ const taskCommentSchema = new Schema({
         userId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'usersRegister'
+        },
+        userName: {
+            type: String,
         },
         comment: {
             type: String,

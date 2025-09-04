@@ -24,7 +24,6 @@ const ProjectHistory = () => {
     getHistory()
   }, [])
 
-
   return (
     <>
       <div className="container-xxl flex-grow-1 container-p-y">

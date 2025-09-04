@@ -64,7 +64,7 @@ const UpdateTeam = () => {
         console.error("Error submitting task:", data.message);
         setTeamGlobalError(data.message);
       }
-      navigate('/all_project')
+      navigate('/manager/all_project')
 
     } catch (error) {
       console.error("Error submitting task:", error);

@@ -12,14 +12,27 @@ const Register = () => {
   })
   const navigate = useNavigate()
   useEffect(() => {
-    const auth = localStorage.getItem('user');
-    if (auth) {
-      navigate('/')
+    const user = localStorage.getItem('User')
+    const projectManager = localStorage.getItem('Project Manager')
+    const admin = localStorage.getItem('Admin')
+    if (user) {
+      navigate("/user/");
+    } else if (projectManager) {
+      navigate("/manager");
+    } else if (admin) {
+      navigate("/admin");
     }
-  })
+
+  }, [navigate])
 
   const handleRegisterData = async (e: FormEvent) => {
     e.preventDefault();
+    // const formData = new FormData()
+    // formData.append("name", registerData.name);
+    // formData.append("email", registerData.email);
+    // formData.append("password", registerData.password);
+    // formData.append("role", registerData.role);
+
     try {
       const register = await fetch(`${baseUrl}register`, {
         method: "post",
@@ -28,10 +41,10 @@ const Register = () => {
         },
         body: JSON.stringify(registerData),
       })
+      console.log("register------", register);
       const data = await register.json()
       console.log("data------", data);
-      setRegisterData(data.data)
-      navigate('/login')
+      navigate('/')
     }
     catch (error) {
       console.error("Error submitting task:", error);
@@ -113,11 +126,11 @@ const Register = () => {
 
                 <form id="formAuthentication" className="mb-3" method="POST">
                   <div className="mb-3">
-                    <label htmlFor="username" className="form-label">Username</label>
+                    <label htmlFor="name" className="form-label">Username</label>
                     <input
                       type="text"
                       className="form-control"
-                      id="username"
+                      id="name"
                       name="name"
                       value={registerData.name}
                       onChange={(e) => setRegisterData(prev => ({ ...prev, name: e.target.value }))}
@@ -130,9 +143,11 @@ const Register = () => {
                       type="text"
                       className="form-control"
                       id="email"
+                      name="email"
                       value={registerData.email}
                       onChange={(e) => setRegisterData(prev => ({ ...prev, email: e.target.value }))}
-                      name="email" placeholder="Enter your email" />
+                      placeholder="Enter your email"
+                    />
                   </div>
                   <div className="mb-3 form-password-toggle">
                     <label className="form-label" htmlFor="password">Password</label>
@@ -155,11 +170,11 @@ const Register = () => {
                     <div className="form-check">
                       <label className="form-check-label" htmlFor="defaultRadio1"> Project Manager </label>
                       <input
-                        name="default-radio-1"
+                        name="defaultRadio1"
                         className="form-check-input"
                         type="radio"
-                        value="projectManager"
-                        checked={registerData.role === "projectManager"}
+                        value="Project Manager"
+                        checked={registerData.role === "Project Manager"}
                         id="defaultRadio1"
                         onChange={(e) => setRegisterData(prev => ({ ...prev, role: e.target.value }))}
                       />
@@ -167,12 +182,12 @@ const Register = () => {
                     <div className="form-check ">
                       <label className="form-check-label" htmlFor="defaultRadio2"> User </label>
                       <input
-                        name="default-radio-1"
+                        name="defaultRadio2"
                         className="form-check-input"
                         type="radio"
-                        value="user"
+                        value="User"
                         id="defaultRadio2"
-                        checked={registerData.role === "user"}
+                        checked={registerData.role === "User"}
                         onChange={(e) => setRegisterData(prev => ({ ...prev, role: e.target.value }))}
                       />
                     </div>
@@ -192,7 +207,7 @@ const Register = () => {
 
                 <p className="text-center">
                   <span>Already have an account?</span>
-                  <Link to="/login">
+                  <Link to="/">
                     <span>Sign in instead</span>
                   </Link>
                 </p>

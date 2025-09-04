@@ -9,12 +9,20 @@ const Login = () => {
   const [globalError, setGlobalError] = useState<string>()
   const navigate = useNavigate();
 
-  useEffect(()=>{
-    const auth = localStorage.getItem('user');
-    if(auth){
-      navigate('/')
+  useEffect(() => {
+    const auth = localStorage.getItem("user");
+    if (auth) {
+      try {
+        const user = JSON.parse(auth);
+        if (user.role === "Project Manager") navigate("/manager");
+        else if (user.role === "User") navigate("/user");
+        else if (user.role === "Admin") navigate("/admin");
+      } catch (e) {
+        console.error("Invalid user in localStorage", e);
+        localStorage.removeItem("user"); // clean corrupted data
+      }
     }
-  })
+  }, [])
 
   const validation = () => {
     const newErrors: { [key: string]: string } = {};
@@ -26,7 +34,7 @@ const Login = () => {
 
   const handleLoginData = async (e: FormEvent) => {
     e.preventDefault();
-     if (!validation()) return
+    if (!validation()) return
     try {
       const login = await fetch(`${baseUrl}login`, {
         method: "post",
@@ -36,17 +44,19 @@ const Login = () => {
         body: JSON.stringify(loginData),
       });
       const data = await login.json();
-      setLoginData(data.data)
-      if (data.success === false) {
-        console.error("Error submitting task:", data);
-        setGlobalError(data.message)
-        return
-      }
-      console.log("data-------", data);
-      localStorage.setItem("user",JSON.stringify(data.data.data))
-      localStorage.setItem("token",JSON.stringify(data.data.token))
-      navigate('/')
+      if (data.success) {
+        // Save token + user in localStorage
+        localStorage.setItem("token", JSON.stringify(data.data.token));
+        localStorage.setItem("user", JSON.stringify(data.data.data));
 
+        // Redirect based on role
+        const role = data.data.data.role;
+        if (role === "Project Manager") navigate("/manager");
+        if (role === "User") navigate("/user");
+        if (role === "Admin") navigate("/admin");
+      } else {
+        setGlobalError(data.message)
+      }
     } catch (error) {
       console.error("Error submitting task:", error);
     }
@@ -133,7 +143,7 @@ const Login = () => {
                       type="text"
                       id="email"
                       name="email"
-                      className={`form-control ${errors.email ? "is-invalid" : ""}`} 
+                      className={`form-control ${errors.email ? "is-invalid" : ""}`}
                       onChange={(e) => setLoginData(prev => ({ ...prev, email: e.target.value }))}
                       placeholder="Enter your email or username"
                     />
@@ -151,7 +161,7 @@ const Login = () => {
                         type="password"
                         id="password"
                         name="password"
-                        className={`form-control ${errors.password ? "is-invalid" : ""}`} 
+                        className={`form-control ${errors.password ? "is-invalid" : ""}`}
                         onChange={(e) => setLoginData(prev => ({ ...prev, password: e.target.value }))}
                         placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                         aria-describedby="password"

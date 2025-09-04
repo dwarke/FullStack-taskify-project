@@ -16,7 +16,7 @@ exports.registerValidation = joi_1.default.object({
         .messages({
         'string.pattern.base': 'Phone number must be exactly 10 digits.',
     }),
-    profile: joi_1.default.string().uri().optional(),
+    profile: joi_1.default.string().uri(),
     gender: joi_1.default.string()
         .valid('male', 'female'),
     DOB: joi_1.default.string(),

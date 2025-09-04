@@ -112,7 +112,7 @@ const Profile = () => {
                       onChange={(e) => {
                         const file = e.target.files?.[0];
                         if (file) {
-                          // Preview image
+
                           setProfileData((prev) => ({
                             ...prev,
                             profile: URL.createObjectURL(file),
@@ -131,7 +131,7 @@ const Profile = () => {
                     </button>
 
                     <p className="text-muted mb-0">
-                      User Name:- <span className="m-2">{profileData.name}</span> | Role:-
+                      User Name:- <span className="m-2">{profileData.name}</span> |  Role:-
                       <span className="m-2">{profileData.role}</span>
                     </p>
                   </div>

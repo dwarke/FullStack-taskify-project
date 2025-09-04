@@ -57,7 +57,6 @@ const UpdateTask = () => {
         },
       });
       const data = await res.json();
-      console.log("data-----", data);
       setProjectData(data.data)
     }
 
@@ -140,7 +139,7 @@ const UpdateTask = () => {
         return
       }
       console.log("success: ", data);
-      navigate("/all_task");
+      navigate("/manager/all_task");
 
     } catch (error) {
       console.error("Error submitting task:", error);
@@ -172,21 +171,6 @@ const UpdateTask = () => {
                 </select>
                 {errors.projectId && <div className="invalid-feedback">{errors.projectId}</div>}
               </div>
-              {/* <div className="mb-3">
-                <label htmlFor="project" className="form-label">Project</label>
-                <input
-                  id="project"
-                  name="project"
-                  key={projectData._id}
-                  type="text"
-                  placeholder="Project Name"
-                  className="form-control"
-                  value={projectData.title}
-                  onChange={(e) => setProjectData(prev => ({ ...prev, projectId: e.target.value }))}
-                  disabled
-                />
-                {errors.projectId && <div className="invalid-feedback">{errors.projectId}</div>}
-              </div> */}
               <div className="mb-3">
                 <label className="form-label">Task</label>
                 <input

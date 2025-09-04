@@ -57,12 +57,10 @@ const AllProject = () => {
       } else {
         console.error("error-------", data.message);
       }
-
     } catch (error) {
       console.error("Error submitting task:", error);
     }
   }
-
 
   return (
     <>
@@ -92,7 +90,7 @@ const AllProject = () => {
                     <tr>
                       <td className="text-center">
                         <button title="Add Task" type="button" className="btn p-0" >
-                          <Link to={`/add_task/${project._id}`}>
+                          <Link to={`/manager/add_task/${project._id}`}>
                             <FaTasks className="me-1 text-secondary" />
                           </Link>
                         </button>
@@ -111,7 +109,7 @@ const AllProject = () => {
                       <td>
                         <div className="dropdown">
                           <button type="button" className="btn p-0 " >
-                            <Link title="Edit" to={`/Update_Project/${project._id}`}>
+                            <Link title="Edit" to={`/manager/update_project/${project._id}`}>
                               <i className="bx bx-edit-alt me-1 text-secondary"></i>
                             </Link>
                           </button>
@@ -119,7 +117,7 @@ const AllProject = () => {
                             <i className="bx bx-trash me-1"></i>
                           </button>
                           <button type="button" className="btn p-0 " >
-                            <Link title="History" to={`/project_history/${project._id}`}>
+                            <Link title="History" to={`/manager/project_history/${project._id}`}>
                               <FaHistory className="me-1 text-secondary" />
                             </Link>
                           </button>
@@ -148,7 +146,7 @@ const AllProject = () => {
                             ))}
                         <div className="dropdown">
                           <button type="button" className="btn p-0 " >
-                            <Link title="Edit" to={`/Update_TeamMembers/${project._id}`}>
+                            <Link title="Edit" to={`/manager/update_teamMembers/${project._id}`}>
                               <i className="bx bx-edit-alt me-1 text-secondary"></i>
                             </Link>
                           </button>

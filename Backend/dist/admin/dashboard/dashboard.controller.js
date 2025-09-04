@@ -288,7 +288,7 @@ const dashboard = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
             projectTaskDone,
             projects
         });
-        console.log("PDF saved to:", filePath);
+        console.log("PDF saved to:", projects);
         (0, responseHandler_1.createResponse)(res, 200, true, "All Activities", {
             totalProjectManager: totalProjectManager.length,
             totalUsers: totalUsers.length,

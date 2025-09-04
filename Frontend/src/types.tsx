@@ -19,6 +19,23 @@ export type Project = {
   file: File[],
 }
 
+export type projectTeam = {
+  members: [{
+    _id?: string;
+    name: string;
+    email: string,
+    phone: string,
+    profile: string,
+    gender: string,
+    DOB: string,
+    role: string,
+    city: string,
+    state: string,
+  }],
+  projectId: string,
+  projectTitle: string,
+}
+
 export type projectHistory = {
   projectId: string,
   projectName: string,

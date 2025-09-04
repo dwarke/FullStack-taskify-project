@@ -57,7 +57,7 @@ const login = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
             return;
         }
         const userObj = data.toObject();
-        const token = (0, auth_middleware_1.createToken)({ _id: String(userObj._id), email: userObj.email });
+        const token = (0, auth_middleware_1.createToken)({ _id: String(userObj._id), email: userObj.email, role: userObj.role });
         (0, responseHandler_1.createResponse)(res, 200, true, "You are Login", { data, token });
         return;
     }

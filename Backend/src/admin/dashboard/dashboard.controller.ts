@@ -278,7 +278,7 @@ export const dashboard = async (req: Request, res: Response): Promise<void> => {
             projectTaskDone,
             projects
         });
-        console.log("PDF saved to:", filePath);
+        console.log("PDF saved to:", projects);
 
         createResponse(res, 200, true, "All Activities", {
             totalProjectManager: totalProjectManager.length,

@@ -8,8 +8,8 @@ import { taskValidationSchema } from "./task.validation";
 
 router.post('/addTask/:id', checkAuthorization, projectManagerRole, validateRequest(taskValidationSchema) ,upload.array('file', 5), addTask);
 router.delete('/deleteTask/:id', checkAuthorization, projectManagerRole, deleteTask);
-router.put('/updateTask/:id', checkAuthorization, projectManagerRole,upload.array('file', 5), updateTask);
-router.get('/getTask/:id', checkAuthorization, projectManagerRole, getTask);
+router.put('/updateTask/:id', checkAuthorization,upload.array('file', 5), updateTask);
+router.get('/getTask/:id', checkAuthorization, getTask);
 router.get('/allTask', checkAuthorization, projectManagerRole, allTask);
 router.get('/allTeamMember', checkAuthorization, projectManagerRole, allTeamMember);
 router.get('/taskHistory/:id', checkAuthorization, projectManagerRole, taskHistory);

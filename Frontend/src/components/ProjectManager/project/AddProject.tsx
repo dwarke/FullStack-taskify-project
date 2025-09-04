@@ -101,7 +101,7 @@ const AddProject = () => {
       })
       const data = await project.json();
       console.log("data-------", data);
-      navigate('/all_project')
+      navigate('/manager/all_project')
 
     } catch (error) {
       console.error("Error submitting task:", error);
@@ -126,7 +126,7 @@ const AddProject = () => {
       const data = await team.json()
       console.log("data=----", data);
 
-      navigate('/all_project')
+      navigate('/manager/all_project')
 
     } catch (error) {
       console.error("Error submitting task:", error);

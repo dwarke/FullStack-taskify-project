@@ -14,14 +14,15 @@ declare module "socket.io" {
 
 declare module 'express-serve-static-core' {
     interface Request {
-        user?: { _id: string, email: string, role?: string }
+        user: { _id: string, email: string, role: string }
     }
 }
 
-export const createToken = (user: { _id: string, email: string }) => {
+export const createToken = (user: { _id: string, email: string, role:string }) => {
     const payload = {
         _id: user._id,
         email: user.email,
+        role:user.role
     }
     console.log(payload);
     return jwt.sign(payload, secretKey)
@@ -55,7 +56,7 @@ export const checkAuthorization = async (req: Request, res: Response, next: Next
             return
         }
         const decoded = jwt.verify(token, secretKey) as jwt.JwtPayload;
-        const user = { _id: String(decoded._id), email: decoded.email };
+        const user = { _id: String(decoded._id), email: decoded.email, role: decoded.role };
         req.user = user;
 
         next();

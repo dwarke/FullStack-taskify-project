@@ -17,7 +17,7 @@ export const registerValidation = Joi.object({
       'string.pattern.base': 'Phone number must be exactly 10 digits.',
     }),
 
-  profile: Joi.string().uri().optional(),
+  profile: Joi.string().uri(),
 
   gender: Joi.string()
     .valid('male', 'female'),
